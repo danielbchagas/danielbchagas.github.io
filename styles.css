@@ -152,7 +152,7 @@ summary:hover, footer a:hover { color: var(--orange) }
 .box strong { display: flex; align-items: center; justify-content: center; gap: .45rem; color: var(--white); font-weight: 600; letter-spacing: -.02em }
 .box span { color: #c4c7d1; font-size: .95rem; text-wrap: balance }
 .box svg { width: 1.25rem; height: 1.25rem; stroke: var(--ember); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; fill: none; flex-shrink: 0 }
-.flow code { color: #c7cbd8; font: .91rem/1.42 Consolas, "Liberation Mono", monospace; max-width: 100%; overflow-wrap: anywhere }
+.flow code { color: #c7cbd8; font: .91rem/1.42 Consolas, "Liberation Mono", monospace; max-width: 100%; overflow-wrap: anywhere; text-wrap: balance }
 .ingress, .outcomes { display: grid; grid-template-rows: repeat(2, 1fr); position: relative }
 .ingress { grid-area: sources }
 .route { display: grid; grid-template-columns: 26% 65%; justify-content: space-between; margin-block: .57rem }
@@ -196,18 +196,18 @@ summary:hover, footer a:hover { color: var(--orange) }
   width: 0; left: 50%; border-left: 1.5px solid var(--wire);
 }
 .ai::before { border-left-style: dashed }
-.ai::after, .failure::after {
+.ai::after, .failure::after, .state strong::after {
   content: ""; position: absolute; bottom: calc(100% + 1px); left: calc(50% - 4px);
   border-top: 7px solid var(--wire); border-inline: 4.5px solid transparent;
 }
 .state::before {
-  content: ""; position: absolute; left: calc(100% + 1px); bottom: 50%; width: 11cqw;
-  height: calc(50% + var(--down) + .57rem + 2px); border: dashed var(--wire);
+  content: ""; position: absolute; left: 50%; bottom: calc(100% + .5 * var(--down));
+  width: calc(50% + 11cqw); height: calc(.5 * var(--down) + .57rem + 1px); border: dashed var(--wire);
   border-width: 0 1.5px 1.5px 0; border-radius: 0 0 9px;
 }
 .state::after {
-  content: ""; position: absolute; left: calc(100% + 1px); top: calc(50% - 5px);
-  border-right: 7px solid var(--wire); border-block: 4.5px solid transparent;
+  content: ""; position: absolute; left: 50%; bottom: 100%;
+  height: calc(.5 * var(--down) + 1px); border-left: 1.5px dashed var(--wire);
 }
 .replay {
   grid-template-columns: 20% 17% 19% 18% 18%; grid-template-areas: "dlq consumer records engine results";
@@ -311,7 +311,7 @@ footer { color: var(--text); font-size: .95rem; padding-block: 2rem }
   .state { width: 100% }
   .box { padding: .7rem .5rem }
   .outcomes .box { margin: 0 }
-  .ai::before, .ai::after, .state::before, .state::after { display: none }
+  .ai::before, .ai::after, .state::before, .state::after, .state strong::after { display: none }
   .replay {
     grid-template-columns: 100%; grid-template-areas: "dlq" "consumer" "records" "engine" "results";
     gap: var(--drop); min-height: 0;
@@ -356,7 +356,7 @@ footer { color: var(--text); font-size: .95rem; padding-block: 2rem }
   .failure { grid-column: 1 / -1; width: 76%; justify-self: end }
   .failure::before { left: 68.42% }
   .failure::after { left: calc(68.42% - 4px) }
-  .state code { display: none }
+  .state code { font-size: .8rem }
 }
 @media (max-width: 25rem) {
   .worker .box:not(.engine) svg { display: none }
