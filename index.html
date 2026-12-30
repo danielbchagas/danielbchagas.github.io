@@ -13,7 +13,7 @@
   <title>Daniel Chagas | Tech Lead .NET e Arquitetura de Soluções</title>
   <link rel="canonical" href="https://danielbchagas.github.io/">
   <link rel="icon" type="image/svg+xml" href="assets/dc.svg">
-  <link rel="stylesheet" href="styles.css?v=3">
+  <link rel="stylesheet" href="styles.css?v=4">
   <script src="site.js?v=2" defer></script>
 </head>
 <body>
@@ -90,7 +90,11 @@
         </div>
         <div class="skill">
           <h3><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="8" width="8" height="8" rx="1.5"/><rect x="16" y="3" width="6" height="6" rx="1.5"/><rect x="16" y="15" width="6" height="6" rx="1.5"/><path d="M10 12h3m3-6h-3v12h3"/></svg>Mensageria</h3>
-          <p><span>Azure Service Bus, Apache Kafka, RabbitMQ e MassTransit</span>.</p>
+          <p><span>Azure Service Bus, Apache Kafka e RabbitMQ</span>.</p>
+        </div>
+        <div class="skill" data-cv-label="true">
+          <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14.6 6.4 18 3a6 6 0 0 0-7.6 7.6l-7 7a2.2 2.2 0 0 0 3.1 3.1l7-7A6 6 0 0 0 21 6l-3.5 3.4-2.9-3Z"/></svg>Ferramentas de mensageria</h3>
+          <p><span>MassTransit e Wolverine</span> para aplicações .NET.</p>
         </div>
         <div class="skill">
           <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>Arquitetura</h3>
@@ -105,8 +109,16 @@
           <p><span>Entity Framework Core, Dapper</span>, ADO.NET e otimização de consultas.</p>
         </div>
         <div class="skill">
-          <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Qualidade e operação</h3>
-          <p><span>BDD, xUnit, segurança de APIs, OpenTelemetry e Datadog</span>. Monitoramento com Azure Monitor e Application Insights.</p>
+          <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 8 3v6c0 5-3 8-8 11-5-3-8-6-8-11V5l8-3Zm-4 9 3 3 5-5"/></svg>Qualidade e segurança</h3>
+          <p><span>BDD, xUnit e segurança de APIs</span>. Testes de integração e de carga.</p>
+        </div>
+        <div class="skill">
+          <h3><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Observabilidade</h3>
+          <p>Instrumentação com <span>OpenTelemetry</span> e monitoramento com Azure Monitor e Application Insights.</p>
+        </div>
+        <div class="skill" data-cv-label="true">
+          <h3><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3.5" width="20" height="14" rx="2"/><path d="M8 21h8m-4-3v3M6 13v-2m4 2V7m4 6V9m4 4V6"/></svg>Telemetria (SaaS)</h3>
+          <p><span>Dynatrace e Datadog</span> para monitoramento de aplicações e diagnóstico de incidentes.</p>
         </div>
         <div class="skill">
           <h3><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1m0-15a3.5 3.5 0 0 1 0 6.5m2 3a5 5 0 0 1 4 5v.5"/></svg>Liderança e IA</h3>
@@ -193,21 +205,78 @@
       <div class="wrap block">
         <h2 id="titulo-projeto">Projetos<span>.</span></h2>
         <article class="project">
-          <div>
-            <h3>Orquestrador de múltiplos fornecedores</h3>
-            <p>Duas APIs simulam fornecedores de dados de infrações. Uma terceira recebe os eventos via Kafka, valida os dados e publica o resultado. Cada fluxo mantém seu estado no MongoDB com o padrão Saga.</p>
-            <p>O projeto inclui testes de integração com Testcontainers, testes de carga com NBomber e rastreamento com OpenTelemetry.</p>
+          <div class="project-intro">
+            <div>
+              <h3>Orquestrador de múltiplos fornecedores</h3>
+              <p>Cada fornecedor publica infrações em um tópico Kafka próprio. O orquestrador .NET usa uma máquina de estados por fornecedor, mantém o estado no MongoDB e separa eventos válidos e inválidos em tópicos distintos.</p>
+            </div>
             <a class="button" href="https://github.com/danielbchagas/orquestrador-multiplos-fornecedores"><svg aria-hidden="true"><use href="#github-icon"/></svg>Ver código no GitHub</a>
           </div>
-          <div class="flow" aria-label="Fluxo de eventos do projeto">
-            <div class="sources"><span>API A</span><span>API B</span></div>
-            <div class="merge"></div>
-            <span class="bus">Apache Kafka</span>
-            <div class="line"></div>
-            <span class="service">Orquestrador .NET</span>
-            <div class="line"></div>
-            <span>MongoDB</span>
-          </div>
+
+          <figure class="flow" aria-labelledby="flow-title">
+            <figcaption id="flow-title">Fluxo de eventos</figcaption>
+            <input id="processar" name="fluxo" type="radio" aria-controls="caminho-principal" checked="checked"/>
+            <label for="processar">Processamento</label>
+            <input id="reenviar" name="fluxo" type="radio" aria-controls="caminho-reenvio"/>
+            <label for="reenviar">Reenvio da DLQ</label>
+
+            <div class="diagram" id="caminho-principal">
+              <div class="pipeline">
+                <div class="ingress" role="group" aria-label="APIs dos fornecedores e seus tópicos Kafka">
+                    <div class="route">
+                      <div class="box producer">API A</div>
+                      <div class="box topic"><strong>Kafka · entrada A</strong><code>source.<wbr/>supplier-a.v1</code></div>
+                    </div>
+                    <div class="route">
+                      <div class="box producer">API B</div>
+                      <div class="box topic"><strong>Kafka · entrada B</strong><code>source.<wbr/>supplier-b.v1</code></div>
+                    </div>
+                </div>
+                <div class="worker">
+                  <div class="box engine">
+                    <strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Orquestrador .NET</strong>
+                    <span>MassTransit</span>
+                    <div class="sagas"><span>Saga A</span><span>Saga B</span></div>
+                    <span>Regras de negócio</span>
+                  </div>
+                  <div class="box state">
+                    <strong><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>MongoDB</strong>
+                    <span>Estado das sagas</span>
+                    <code>Infringement<wbr/>Sagas</code>
+                  </div>
+                  <div class="box ai">
+                    <strong><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4c.9 6.5 2.5 8.1 9 9-6.5.9-8.1 2.5-9 9-.9-6.5-2.5-8.1-9-9 6.5-.9 8.1-2.5 9-9Zm9-3v6m-3-3h6"/></svg>API do Claude</strong>
+                    <span>Só após aprovação nas regras de negócio</span>
+                  </div>
+                </div>
+                <div class="outcomes" role="group" aria-label="Tópicos Kafka de saída de ambas as sagas">
+                  <div class="box valid"><strong>Kafka · válidas</strong><code>target.<wbr/>processed.<wbr/>data.v1</code></div>
+                  <div class="box invalid"><strong>Kafka · inválidas ou suspeitas</strong><code>target.<wbr/>invalid.<wbr/>data.v1</code></div>
+                </div>
+                <div class="box failure">
+                  <strong>Consumidor da DLQ</strong>
+                  <span>Grava no MongoDB</span>
+                  <code>Invalid<wbr/>Infringements</code>
+                </div>
+              </div>
+              <p class="explanation">Cada saga verifica placa, valor e ID de origem. Se uma regra falhar, a infração vai direto para a DLQ. Nos demais casos, a saga consulta o Claude e publica o resultado em um dos dois tópicos de saída.</p>
+            </div>
+
+            <div class="diagram" id="caminho-reenvio">
+              <div class="replay">
+                <div class="box invalid"><strong>Kafka · DLQ</strong><code>target.<wbr/>invalid.<wbr/>data.v1</code></div>
+                <div class="box"><strong>Consumidor da DLQ</strong><span>Registra a infração e o motivo da falha</span></div>
+                <div class="box"><strong><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>MongoDB</strong><code>Invalid<wbr/>Infringements</code></div>
+                <div class="box engine"><strong>Reenvio manual</strong><code>POST /dlq/{id}/retry</code></div>
+                <div class="outcomes" role="group" aria-label="Um único tópico Kafka, conforme a origem">
+                    <div class="box"><strong>Kafka · origem A</strong><code>source.<wbr/>supplier-a.v1</code></div>
+                    <div class="box"><strong>Kafka · origem B</strong><code>source.<wbr/>supplier-b.v1</code></div>
+                </div>
+              </div>
+              <p class="explanation">A API do orquestrador lista até 50 falhas recentes em <code>GET /dlq</code>. Ao receber um pedido de reenvio, ela busca o registro, incrementa o contador de tentativas e republica o evento apenas no tópico de origem. Depois, solicita a remoção do estado da saga anterior.</p>
+            </div>
+          </figure>
+          <p class="project-note">O projeto inclui testes de integração com Testcontainers, testes de carga com NBomber e rastreamento com OpenTelemetry.</p>
         </article>
       </div>
     </section>

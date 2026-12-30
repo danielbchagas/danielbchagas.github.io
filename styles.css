@@ -97,17 +97,128 @@ summary:hover, footer a:hover { color: var(--orange) }
 .history > summary span { margin-left: auto }
 .history[open] > summary { margin-bottom: 2.25rem }
 .history .job:last-child .job-info { padding-bottom: 0 }
-.project, .study { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; align-items: center }
-.project h3 { font-size: clamp(1.72rem,2.45vw,2.15rem); text-wrap: balance }
-.project p { margin-top: 1rem; text-wrap: pretty }
-.project .button { margin-top: 1.65rem }
-.flow { display: flex; flex-direction: column; align-items: center; padding: 2.8rem 0; border: 1px solid #2c2f36; border-radius: 15px; background: radial-gradient(#34363e .72px,transparent .9px) center/18px 18px, var(--bg); font: .96rem/1.5 Consolas, monospace }
-.flow span { border-radius: 7px; background: #1e2027; border: 1px solid #464952; padding: .7em 1.4em }
-.sources { display: flex; gap: 3rem }
-.merge { width: calc(8ch + 5.4rem); max-width: 65%; height: 26px; border: solid #73757c; border-width: 0 1px 1px; margin-bottom: 22px; position: relative }
-.merge::after, .line { display: block; width: 1px; height: 22px; background: #85878e }
-.merge::after { content: ""; position: absolute; left: 50%; top: 100% }
-.flow .service { border-color: #ff723ba6; color: #ff8d5f; background: #281b17 }
+.study { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; align-items: center }
+/* Diagramas do orquestrador */
+.project-intro { display: flex; align-items: center; justify-content: space-between; gap: 2rem }
+.project-intro p { max-width: 51rem; margin-top: .8rem; text-wrap: pretty }
+.project-intro h3 { font-size: clamp(1.6rem,2.25vw,2rem); text-wrap: balance }
+.project-note { font-size: 1rem; margin-top: 1.4rem }
+.flow {
+  --wire: #9196a2;
+  --ember: #ff8e58;
+  --edge: #30333c;
+  margin: 2rem 0 0;
+  border: 1px solid var(--edge);
+  border-radius: 15px;
+  background: var(--bg);
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  padding-top: 1rem;
+}
+.flow figcaption { margin-left: 1.7rem; font-size: 1.15rem; font-weight: 600; letter-spacing: -.02em }
+.flow input { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap }
+.flow label {
+  cursor: pointer; padding: .65rem 1rem; border: 1px solid var(--edge);
+  font-size: .93rem; line-height: 1.4; font-weight: 550; color: var(--text); text-align: center;
+}
+.flow label:hover { color: white }
+.flow label:first-of-type { border-radius: 8px 0 0 8px }
+.flow label:last-of-type { border-radius: 0 8px 8px 0; margin-right: 1.6rem }
+.flow input:checked + label { color: var(--ember); background: #281b17; border-color: #b0562c }
+.flow input:focus-visible + label { outline: 2px solid var(--ember); outline-offset: 2px; z-index: 1 }
+#processar:checked ~ #caminho-reenvio, #reenviar:checked ~ #caminho-principal { display: none }
+.diagram {
+  grid-column: 1 / -1; margin-top: 1rem; padding-inline: 1.55rem;
+  border-top: 1px solid var(--edge); container-type: inline-size;
+  background: radial-gradient(#34363e .7px, transparent .9px) center / 18px 18px;
+}
+.pipeline, .replay {
+  display: grid; color: #d5d7df;
+  padding-block: 2rem; font-size: 1rem; line-height: 1.4;
+  --down: 2.6rem;
+}
+.pipeline {
+  grid-template-columns: 36% 26% 27%;
+  grid-template-areas: "sources engine results" "state ai failures";
+  column-gap: 5.5%; row-gap: var(--down);
+  --gap: 5.5cqw;
+}
+.box {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  position: relative; min-width: 0; padding: .8rem .55rem; gap: .35rem;
+  text-align: center; border-radius: 10px; background: #191b21; border: 1px solid #3b3f4a;
+}
+.box strong { display: flex; align-items: center; justify-content: center; gap: .45rem; color: var(--white); font-weight: 600; letter-spacing: -.02em }
+.box span { color: #c4c7d1; font-size: .95rem; text-wrap: balance }
+.box svg { width: 1.25rem; height: 1.25rem; stroke: var(--ember); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; fill: none; flex-shrink: 0 }
+.flow code { color: #c7cbd8; font: .91rem/1.42 Consolas, "Liberation Mono", monospace; max-width: 100%; overflow-wrap: anywhere }
+.ingress, .outcomes { display: grid; grid-template-rows: repeat(2, 1fr); position: relative }
+.ingress { grid-area: sources }
+.route { display: grid; grid-template-columns: 26% 65%; justify-content: space-between; margin-block: .57rem }
+.producer { font-weight: 600; color: var(--white); background: #22252c }
+.worker { display: contents }
+.engine { grid-area: engine; background: #251913; border-color: #bd5b2e; margin-block: .57rem }
+.engine strong { color: var(--ember); font-size: 1.09rem }
+.sagas { display: flex; gap: .6rem; margin-block: .25rem }
+.sagas span { background: #3b251b; color: #ffb28c; border: 1px solid #744026; padding: .3rem .65rem; border-radius: 5px; font-weight: 550 }
+.state { grid-area: state; width: 75%; justify-self: end }
+.ai { grid-area: ai }
+.failure { grid-area: failures }
+.outcomes { grid-area: results }
+.outcomes .box { margin-block: .57rem }
+.valid strong { color: #80d4b5 }
+.invalid strong { color: #ffad82 }
+.explanation { padding-block: 1.2rem; background: var(--bg); border-top: 1px solid var(--edge); color: #c2c4cd; font-size: 1rem; line-height: 1.6; text-wrap: pretty }
+.explanation code { color: var(--white) }
+
+/* A API e o tópico de cada fornecedor formam uma rota independente. */
+.producer { --run: 3.24cqw }
+.topic { --run: var(--gap) }
+.replay > .box:not(.engine) { --run: var(--gap) }
+:is(.producer,.topic,.replay > .box:not(.engine))::after {
+  content: ""; position: absolute; left: calc(100% + 1px); top: 50%; width: var(--run); border-top: 1.5px solid var(--wire);
+}
+:is(.producer,.topic,.replay > .box:not(.engine))::before, .outcomes .box::before {
+  content: ""; position: absolute; top: calc(50% - 4px); left: calc(100% + var(--run) - 6px);
+  border-left: 7px solid var(--wire); border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent;
+}
+/* Uma decisão compartilhada pelas duas sagas abre os dois caminhos de saída. */
+.outcomes::before, .outcomes::after, .outcomes .box::after {
+  content: ""; position: absolute; left: calc(-.5 * var(--gap)); top: 50%; width: calc(.5 * var(--gap)); border-top: 1.5px solid var(--wire);
+}
+.outcomes::before { left: calc(-1 * var(--gap)) }
+.outcomes::after { width: 0; height: 50%; top: 25%; border-top: 0; border-left: 1.5px solid var(--wire) }
+.outcomes .box::after { left: calc(-.5 * var(--gap) - 1px) }
+.outcomes .box::before { left: -8px }
+.ai::before, .failure::before {
+  content: ""; position: absolute; bottom: calc(100% + 1px); height: calc(var(--down) + .57rem);
+  width: 0; left: 50%; border-left: 1.5px solid var(--wire);
+}
+.ai::before { border-left-style: dashed }
+.ai::after, .failure::after {
+  content: ""; position: absolute; bottom: calc(100% + 1px); left: calc(50% - 4px);
+  border-top: 7px solid var(--wire); border-inline: 4.5px solid transparent;
+}
+.state::before {
+  content: ""; position: absolute; left: calc(100% + 1px); bottom: 50%; width: 11cqw;
+  height: calc(50% + var(--down) + .57rem + 2px); border: dashed var(--wire);
+  border-width: 0 1.5px 1.5px 0; border-radius: 0 0 9px;
+}
+.state::after {
+  content: ""; position: absolute; left: calc(100% + 1px); top: calc(50% - 5px);
+  border-right: 7px solid var(--wire); border-block: 4.5px solid transparent;
+}
+.replay {
+  grid-template-columns: 20% 17% 19% 18% 18%; grid-template-areas: "dlq consumer records engine results";
+  align-items: center; --gap: 2cqw; column-gap: var(--gap); min-height: 23.5rem;
+}
+.replay > .box { min-height: 9rem }
+.replay .engine { margin: 0 }
+.replay .outcomes .box { min-height: 6.7rem }
+.replay .box code { font-size: .875rem }
+.replay .box strong { font-size: 1rem }
+.replay .outcomes .box::after { width: calc(.5 * var(--gap) + 1px) }
 .study { align-items: start }
 .credential { border-top: 1px solid #33353b; padding-top: 1.65rem }
 time { color: var(--orange); font: 1rem Consolas, monospace }
@@ -148,7 +259,7 @@ footer { color: var(--text); font-size: .95rem; padding-block: 2rem }
   .job { grid-template-columns: 1fr; padding-left: .42rem }
   .period { border-left: 1px solid #34363f; padding: 0 0 .5rem 1.65rem }
   .job-info { padding: 0 0 2.6rem 1.65rem }
-  .project, .study { grid-template-columns: 1fr; gap: 2.5rem }
+  .study { grid-template-columns: 1fr; gap: 2.5rem }
   .meet { flex-direction: column; align-items: start; gap: 2rem }
   .block { padding-block: 3.8rem }
   h2 { margin-bottom: 2.5rem }
@@ -173,7 +284,6 @@ footer { color: var(--text); font-size: .95rem; padding-block: 2rem }
   .history > summary { font-size: 1rem; gap: .4rem }
   .history > summary span { font-size: .8rem }
   p { font-size: 1rem }
-  .flow { padding: 2rem 0; font-size: .88rem }
   footer { font-size: .88rem }
 }
 @media (max-width: 390px) {
@@ -182,6 +292,76 @@ footer { color: var(--text); font-size: .95rem; padding-block: 2rem }
   .actions .button { padding-inline: 1rem }
   .history > summary span { display: none }
   .technologies { grid-template-columns: repeat(2,1fr) }
+}
+@media (max-width: 68rem) {
+  .project-intro { align-items: start; flex-direction: column; gap: 1.25rem }
+  .flow { --drop: 1.8rem }
+  .pipeline {
+    grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-areas: "sources sources" "engine engine" "results results" ". failures";
+    gap: var(--drop) 4%;
+  }
+  .ingress, .outcomes { grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: auto; gap: 4% }
+  .route { grid-template-columns: minmax(0,1fr); grid-template-rows: auto 1fr; gap: var(--drop); margin: 0 }
+  .worker {
+    grid-area: engine; display: grid; gap: .8rem 4%; grid-template-columns: repeat(2,minmax(0,1fr));
+    grid-template-areas: "engine engine" "state ai"; border: 1px solid #b65227;
+    background: #251913; border-radius: 12px; padding: .8rem;
+  }
+  .worker .engine { border: 0; padding: .15rem; margin: 0 }
+  .state { width: 100% }
+  .box { padding: .7rem .5rem }
+  .outcomes .box { margin: 0 }
+  .ai::before, .ai::after, .state::before, .state::after { display: none }
+  .replay {
+    grid-template-columns: 100%; grid-template-areas: "dlq" "consumer" "records" "engine" "results";
+    gap: var(--drop); min-height: 0;
+  }
+  .replay > .box { min-height: auto; width: min(100%,26rem); justify-self: center }
+  .replay .outcomes .box { min-height: auto }
+  :is(.producer,.topic,.replay > .box:not(.engine))::after {
+    top: calc(100% + 1px); left: 50%; height: var(--drop); width: 0; border: 0; border-left: 1.5px solid var(--wire);
+  }
+  :is(.producer,.topic,.replay > .box:not(.engine))::before {
+    top: calc(100% + var(--drop) - 6px); left: calc(50% - 4px);
+    border: 0; border-top: 7px solid var(--wire); border-inline: 4.5px solid transparent;
+  }
+  .outcomes::before, .outcomes::after, .outcomes .box::after, .replay .outcomes .box::after {
+    top: calc(-.5 * var(--drop)); height: calc(.5 * var(--drop)); left: 50%; width: 0;
+    border: 0; border-left: 1.5px solid var(--wire);
+  }
+  .outcomes .box::after, .replay .outcomes .box::after { top: calc(-.5 * var(--drop) - 1px) }
+  .outcomes::before { top: calc(-1 * var(--drop)) }
+  .outcomes::after { width: 52%; height: 0; left: 24%; border: 0; border-top: 1.5px solid var(--wire) }
+  .outcomes .box::before {
+    left: calc(50% - 4px); top: -8px; border: 0;
+    border-top: 7px solid var(--wire); border-inline: 4.5px solid transparent;
+  }
+  .failure::before { height: var(--drop) }
+}
+@media (max-width: 42rem) {
+  .flow { grid-template-columns: repeat(2, minmax(0,1fr)); padding-top: .9rem; --drop: 1.65rem }
+  .flow figcaption { grid-column: 1 / -1; margin: 0 0 .9rem; font-size: 1.08rem; text-align: center }
+  .flow label { padding-inline: .2rem; font-size: .89rem; align-content: center; align-self: stretch }
+  .flow label:first-of-type { margin-left: .65rem }
+  .flow label:last-of-type { margin-right: .65rem }
+  .diagram { padding-inline: .65rem; margin-top: .9rem }
+  .pipeline, .replay { padding-block: 1.2rem }
+  .worker { padding: .52rem; gap: .7rem .5rem }
+  .box { padding: .64rem .27rem; border-radius: 7px }
+  .box strong, .replay .box strong { font-size: .94rem; gap: .25rem; text-wrap: balance }
+  .box svg { width: 1rem; height: 1rem }
+  .box span { font-size: .9rem }
+  .flow .box code { font-size: .83rem }
+  .explanation { padding: 1.1rem .34rem; font-size: 1rem }
+  .failure { grid-column: 1 / -1; width: 76%; justify-self: end }
+  .failure::before { left: 68.42% }
+  .failure::after { left: calc(68.42% - 4px) }
+  .state code { display: none }
+}
+@media (max-width: 25rem) {
+  .worker .box:not(.engine) svg { display: none }
+  .flow .box code { font-size: .8rem }
+  .flow label { font-size: .875rem }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto }
