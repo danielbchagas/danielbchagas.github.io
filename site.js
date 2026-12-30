@@ -11,7 +11,11 @@ function showMenu(open) {
 }
 toggle.hidden = false;
 header.classList.add('enhanced');
-toggle.addEventListener('click', () => showMenu(!menu.classList.contains('open')));
+toggle.addEventListener('click', event => {
+  const opening = !menu.classList.contains('open');
+  showMenu(opening);
+  if (opening && event.detail === 0) links[0].focus();
+});
 narrow.addEventListener('change', () => showMenu(false));
 document.addEventListener('click', event => {
   if (!toggle.contains(event.target)) showMenu(false);
@@ -34,7 +38,13 @@ function updateSection() {
   sections.forEach((section, i) => {
     if (section.getBoundingClientRect().top <= limit) index = i;
   });
-  if (bottom) index = links.length - 1;
+  // Duas âncoras perto do rodapé podem levar à mesma posição de rolagem.
+  if (bottom) {
+    const chosen = links.findIndex(link => link.hash === window.location.hash);
+    const aligned = chosen >= 0 &&
+      sections[chosen].getBoundingClientRect().top >= header.offsetHeight - 2;
+    index = aligned ? chosen : links.length - 1;
+  }
   if (index === active) return;
   links[active]?.removeAttribute('aria-current');
   links[index].setAttribute('aria-current', 'location');
@@ -42,6 +52,8 @@ function updateSection() {
 }
 window.addEventListener('scroll', updateSection, { passive: true });
 window.addEventListener('resize', updateSection);
+window.addEventListener('hashchange', updateSection);
+window.addEventListener('pageshow', updateSection);
 document.addEventListener('toggle', updateSection, true);
 updateSection();
 
