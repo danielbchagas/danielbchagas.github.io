@@ -6,7 +6,7 @@ Site estático em português, publicado pelo GitHub Pages a partir da raiz da br
 
 ## Atualizar o currículo
 
-1. Edite o [index.html](index.html). Os cargos, períodos, entregas, links e a formação ficam no próprio HTML. Para acrescentar um vínculo, duplique um `article.job` dentro de `.career`, em ordem cronológica inversa. Use texto curto no primeiro parágrafo. Inclua detalhes adicionais em `details`.
+1. Edite o [index.html](index.html). Os cargos, períodos, entregas, links e a formação ficam no próprio HTML. Para acrescentar um vínculo, duplique um `article.job` dentro de `.career`, em ordem cronológica inversa. Use texto curto no primeiro parágrafo. Inclua detalhes adicionais em `details`. A [seção de competências](https://danielbchagas.github.io/#competencias) usa um bloco `.skill` por área. No parágrafo de cada bloco, envolva em `<span>` as competências que devem aparecer também no PDF.
 2. Para atualizar o PDF, use Python 3.10 ou superior e execute os comandos abaixo na raiz do repositório.
 
    ```sh

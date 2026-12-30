@@ -23,7 +23,7 @@ header { position: sticky; top: 0; z-index: 5; background: #0d0e11f2; backdrop-f
 .bar, nav, .actions, .place, .role, .button, .technologies, .technologies li, footer, .meet { display: flex; align-items: center }
 .bar { height: calc(var(--bar) - 1px); justify-content: space-between }
 .brand img { width: 4rem; height: auto }
-nav { gap: clamp(24px, 2.9vw, 46px); margin-left: 4rem }
+nav { gap: clamp(20px, 2.45vw, 40px); margin-left: 4rem }
 nav a { font-size: .97rem; color: #bcbec7; font-weight: 500; position: relative; padding-block: 12px }
 nav a::after { position: absolute; content: ""; bottom: 1px; left: 0; right: 0; height: 2px; background: var(--orange); transform: scaleX(0); transition: transform .22s }
 nav a[aria-current]::after { transform: scaleX(1) }
@@ -68,6 +68,12 @@ p { color: var(--text); font-size: 1.085rem; line-height: 1.7 }
 .technologies .kube svg { height: 1.47em }
 .technologies .rabbit svg { height: 1.06em }
 .block { padding-block: clamp(4.5rem,6.1vw,6rem) }
+#competencias { border-bottom: 1px solid var(--line) }
+.skills { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2.45rem 4% }
+.skill { break-inside: avoid }
+.skill h3 { display: flex; gap: .72rem; align-items: center; font-size: clamp(1.18rem,1.55vw,1.42rem); letter-spacing: -.026em }
+.skill svg { width: 1.14em; height: 1.14em; flex: none; fill: none; stroke: var(--orange); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
+.skill p { margin-top: .65rem; font-size: 1.035rem; line-height: 1.58; text-wrap: pretty }
 .band { background: var(--surface); border-block: 1px solid #ffffff0b }
 h2 { font-size: clamp(2.3rem,3.6vw,3.25rem); line-height: 1.15; letter-spacing: -.055em; font-weight: 650; margin-bottom: 3.1rem }
 h3 { font-size: clamp(1.47rem,2vw,1.86rem); line-height: 1.27; letter-spacing: -.036em; font-weight: 600 }
@@ -115,11 +121,12 @@ footer { color: var(--text); font-size: .95rem; padding-block: 2rem }
   .wrap { width: 90% }
   .hero { grid-template-columns: 58% 42%; min-height: 490px }
   .art { right: -5.6% }
-  nav { gap: 22px; margin-left: 2rem }
+  nav { gap: clamp(14px, 2.1vw, 22px); margin-left: 1rem }
   .role { font-size: 2.1vw }
   .bio { font-size: 1.05rem }
   .technologies { padding-inline: 0 }
   .period { font-size: .875rem }
+  .skills { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2rem 5% }
   .job-info { padding-left: 2.2rem }
 }
 @media (max-width: 850px) {
@@ -134,7 +141,7 @@ footer { color: var(--text); font-size: .95rem; padding-block: 2rem }
   .toggle[aria-expanded=true] span:last-child { transform: translateY(-4px) rotate(-45deg) }
   nav { order: 3; width: 100%; margin: 0; justify-content: space-between; gap: .55rem; flex-wrap: wrap; padding-bottom: .75rem }
   .enhanced nav { display: none; position: absolute; top: 100%; left: 0; flex-direction: column; align-items: start; background: var(--bg); border-bottom: 1px solid var(--line); padding: 1rem 5.5% 1.5rem; box-shadow: 0 18px 45px #0006 }
-  .enhanced nav.open { display: flex }
+  .enhanced nav.open { display: flex; max-height: calc(100dvh - var(--bar)); overflow-y: auto }
   .technologies { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.55rem 1rem }
   .hero { min-height: 440px }
   .role { font-size: 2.14vw }
@@ -157,6 +164,8 @@ footer { color: var(--text); font-size: .95rem; padding-block: 2rem }
   .actions { gap: .8rem }
   .actions .button { min-width: 0; padding: .7rem 1.3rem; min-height: 47px }
   .block { padding-block: 3.35rem }
+  .skills { grid-template-columns: 1fr; gap: 1.7rem }
+  .skill p { margin-top: .4rem; font-size: 1rem }
   .technologies { gap: 1rem .5rem }
   .technologies li, .technologies .kube { font-size: clamp(.9rem,3.5vw,1.12rem); gap: .28em }
   .technologies .net { font-size: 1.45rem }
@@ -187,6 +196,8 @@ footer { color: var(--text); font-size: .95rem; padding-block: 2rem }
   .role, .place { color: #222; font-size: 1.2rem }
   .bio { margin: 1rem 0 0; max-width: 100% }
   .project { display: block }
+  .skills { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem 2rem }
+  .skill p { margin-top: .2rem }
   .job, .credential { break-inside: avoid }
   .job-info { padding-bottom: 1rem }
 }

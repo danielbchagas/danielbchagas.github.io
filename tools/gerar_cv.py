@@ -30,7 +30,7 @@ def label(x, y, text, size=10, color=ink, bold=False, align_right=False, href=No
         pdf.linkURL(href, (x, y - 2, x + length, y + size), relative=0, thickness=0)
     return x + length
 
-def paragraph(y, text, size=10.6, leading=14):
+def paragraph(y, text, size=10.3, leading=13.4):
     line = ''
     for word in text.split():
         new = (line + ' ' + word).strip()
@@ -79,15 +79,16 @@ for job in main.findall('.//article[@class="job"]'):
     y = paragraph(y-15, job.findtext('./div/p'))
     if period.endswith('atual'):
         y = paragraph(y-1, job.findtext('.//details/p'))
-    y -= 11
+    y -= 10
 project = main.find('.//article[@class="project"]')
 y = heading(y-3, 'Projeto de código aberto')
 label(left, y, project.findtext('.//h3'), 11, ink, True)
 label(right, y, 'Ver no GitHub', 10, accent, align_right=True, href=project.find('.//a').get('href'))
 y = paragraph(y-14, project.findtext('.//p'))
-y = heading(y-11, 'Tecnologias')
-y = paragraph(y, '   /   '.join(plain(li) for li in main.findall('.//li')))
-y = heading(y-11, 'Formação e certificações')
+y = heading(y-9, 'Competências técnicas')
+skills = [plain(group) for group in main.findall('.//div[@class="skill"]/p/span')]
+y = paragraph(y, '  •  '.join(skills), size=10.15, leading=13.3)
+y = heading(y-9, 'Formação e certificações')
 for item in main.findall('.//div[@class="credential"]'):
     end = label(left, y, item.findtext('h3'), 10.5, ink, True)
     label(end+6, y, '|  ' + item.findtext('p'), 10.2, gray)
