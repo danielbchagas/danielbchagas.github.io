@@ -88,28 +88,27 @@ y = paragraph(y-14, project.findtext('.//p'))
 y = heading(y-9, 'Competências técnicas')
 skills, labelled = [], []
 for group in main.findall('.//div[@class="skill"]'):
-    for skill in group.findall('p/span'):
-        item = plain(skill)
-        if group.get('data-cv-label') == 'true':
-            labelled.append(f"{plain(group.find('h3'))} – {item}")
-        else:
-            skills.append(item)
-# Mantém o último grupo inteiro quando o parágrafo ocupa várias linhas.
-for row in (skills, labelled):
-    if not row:
+    items = [plain(el) for el in group.findall('p/span')]
+    for description in group.findall('dl/div/dd'):
+        note = description.get('data-cv-note')
+        items.append(plain(description) + (f' ({note})' if note else ''))
+    if not items:
         continue
-    line = '  •  '.join(row)
-    width = right - left
-    if stringWidth(line, 'Helvetica', 10) > width:
-        # Distribui grupos completos por linha sempre que possível.
-        line = ''
-        for item in row:
-            new = f'{line}  •  {item}' if line else item
-            if line and stringWidth(new, 'Helvetica', 10) > width:
-                y = paragraph(y, line, size=10, leading=13.3)
-                line = item
-            else:
-                line = new
+    if group.get('data-cv-label') == 'true':
+        labelled.append(plain(group.find('h3')) + ' – ' + ' • '.join(items))
+    else:
+        skills.extend(items)
+
+# Mantém as áreas e suas ferramentas juntas na mesma linha quando possível.
+line = ''
+for item in skills + labelled:
+    new = f'{line}  •  {item}' if line else item
+    if line and stringWidth(new, 'Helvetica', 10) > right - left:
+        y = paragraph(y, line, size=10, leading=13.3)
+        line = item
+    else:
+        line = new
+if line:
     y = paragraph(y, line, size=10, leading=13.3)
 y = heading(y-9, 'Formação e certificações')
 for item in main.findall('.//div[@class="credential"]'):

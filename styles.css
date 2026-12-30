@@ -71,6 +71,18 @@ p { color: var(--text); font-size: 1.085rem; line-height: 1.7 }
 #competencias { border-bottom: 1px solid var(--line) }
 .skills { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2.45rem 4% }
 .skill { break-inside: avoid }
+.skill dl { margin: .65rem 0 0; font-size: 1.035rem; line-height: 1.58 }
+.skill dl div { display: grid; grid-template-columns: 10rem 1fr; column-gap: 1rem }
+.skill dt { color: #e4e5e9; font-weight: 550 }
+.skill dd { color: var(--text); margin: 0; text-wrap: pretty }
+@media screen and (min-width: 1051px) {
+  #observabilidade { grid-column: span 2 }
+}
+@media (max-width: 1050px) {
+  .skill dl div { grid-template-columns: 1fr }
+  .skill dl div + div { margin-top: .5rem }
+  .skill dl { font-size: 1rem; margin-top: .45rem }
+}
 .skill h3 { display: flex; gap: .72rem; align-items: center; font-size: clamp(1.18rem,1.55vw,1.42rem); letter-spacing: -.026em }
 .skill svg { width: 1.14em; height: 1.14em; flex: none; fill: none; stroke: var(--orange); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
 .skill p { margin-top: .65rem; font-size: 1.035rem; line-height: 1.58; text-wrap: pretty }
