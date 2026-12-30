@@ -13,7 +13,7 @@
   <title>Daniel Chagas | Tech Lead .NET e Arquitetura de Soluções</title>
   <link rel="canonical" href="https://danielbchagas.github.io/">
   <link rel="icon" type="image/svg+xml" href="assets/dc.svg">
-  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="styles.css?v=7">
   <script src="site.js?v=2" defer></script>
 </head>
 <body>
@@ -147,13 +147,33 @@
             <details><summary>Outras entregas</summary><p>Reformulei a geração de relatórios jurídicos. A equipe passou a receber documentos estruturados em PDF a partir de HTML, substituindo os arquivos CSV brutos.</p></details>
           </div>
         </article>
-        <article class="job">
+        <article class="job" id="ntt-data">
           <div class="period">set. 2024 – ago. 2025</div>
           <div class="job-info">
             <h3>NTT DATA Europe &amp; Latam</h3>
             <h4>Especialista de Sistemas</h4>
-            <p>Conduzi a migração de Kafka para RabbitMQ em um projeto bancário. Implementei com o time a orquestração de transações distribuídas com o padrão Saga e o MassTransit.</p>
-            <details><summary>Outras entregas</summary><p>Assumi a entrega técnica na fase final do projeto e executei implantações canário e blue-green em pipelines de integração e entrega contínuas.</p></details>
+            <p>Desenhei e implementei com a equipe o orquestrador de segmentação de clientes para uma instituição financeira. Usamos .NET 8, Saga e MassTransit para coordenar a coleta e o processamento dos dados. Conduzi a migração de Kafka para RabbitMQ e assumi a entrega técnica na fase final do projeto.</p>
+            <details class="job-case">
+              <summary>Arquitetura e entrega em produção</summary>
+              <dl>
+                <div>
+                  <dt>Entrada de dados</dt>
+                  <dd>O fluxo começava com chamadas entre sistemas (M2M) ou cargas de dados via ADF. O serviço de ETL reunia e transformava dados de diferentes fontes.</dd>
+                </div>
+                <div>
+                  <dt>Estado e falhas</dt>
+                  <dd>O orquestrador coordenava os serviços de ETL e processamento, registrava o estado de cada execução em banco e isolava mensagens com falha em uma fila de mensagens mortas (DLQ).</dd>
+                </div>
+                <div>
+                  <dt>Uso dos segmentos</dt>
+                  <dd>O serviço de processamento enviava os resultados a outros sistemas e a outro domínio de negócio. Uma API permitia consultar os segmentos dos clientes.</dd>
+                </div>
+                <div>
+                  <dt>Implantação</dt>
+                  <dd>Mantive as configurações de build e executei implantações canário e blue-green em pipelines de CI/CD.</dd>
+                </div>
+              </dl>
+            </details>
           </div>
         </article>
         <details class="history">

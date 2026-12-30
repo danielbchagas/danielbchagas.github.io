@@ -104,6 +104,14 @@ details[open] > summary::before { content: "−" }
 summary:hover, footer a:hover { color: var(--orange) }
 .job-info summary { margin-top: .9rem; font-size: 1rem }
 .job-info details p { padding-top: .85rem }
+.job[id] { scroll-margin-top: 1.5rem }
+.job-case dl { max-width: 48rem; margin: 1rem 0 0; font-size: 1rem; line-height: 1.6 }
+.job-case dl > div { display: grid; grid-template-columns: 10.5rem 1fr; gap: .25rem 1rem; border-top: 1px solid var(--line); padding-block: .95rem }
+.job-case dt { color: var(--white); font-weight: 550 }
+.job-case dd { margin: 0; color: var(--text); text-wrap: pretty }
+@media (max-width: 56rem) {
+  .job-case dl > div { grid-template-columns: 1fr }
+}
 .history { margin-left: 0 }
 .history > summary { width: 100%; border-block: 1px solid var(--line); padding: 1.3rem 0; font-size: 1.15rem; letter-spacing: -.015em }
 .history > summary span { margin-left: auto }

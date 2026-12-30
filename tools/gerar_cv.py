@@ -79,7 +79,7 @@ for job in main.findall('.//article[@class="job"]'):
     y = paragraph(y-15, job.findtext('./div/p'))
     if period.endswith('atual'):
         y = paragraph(y-1, job.findtext('.//details/p'))
-    y -= 10
+    y -= 8.5
 project = main.find('.//article[@class="project"]')
 y = heading(y-3, 'Projeto de código aberto')
 label(left, y, project.findtext('.//h3'), 11, ink, True)
