@@ -5,6 +5,18 @@ from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.pdfbase.pdfmetrics import stringWidth
 
+# Os períodos de trabalho aparecem apenas no PDF, associados ao id de cada empresa.
+PDF_PERIODS = {
+    'aguia-branca': 'jul. 2026 – atual',
+    'localiza': 'ago. 2025 – jul. 2026',
+    'ntt-data': 'set. 2024 – ago. 2025',
+    'lg-lugar-de-gente': 'jul. 2023 – ago. 2024',
+    'vetta': 'set. 2021 – fev. 2023',
+    'runtalent': 'set. 2020 – set. 2021',
+    'globalsys': 'jul. 2019 – ago. 2020',
+    'vixteam': 'out. 2018 – jul. 2019',
+}
+
 ROOT = Path(__file__).resolve().parents[1]
 html = (ROOT / 'index.html').read_text(encoding='utf-8')
 main = ET.fromstring('<main>' + html.split('<main>', 1)[1].split('</main>', 1)[0] + '</main>')
@@ -67,18 +79,18 @@ for el in profile.findall('.//a'):
 label(right, h-96, 'danielbchagas.github.io', 10, accent, align_right=True, href='https://danielbchagas.github.io/')
 y = paragraph(h-116, profile.findtext('.//p[@class="bio"]'))
 y = heading(y-10, 'Experiência profissional')
-for job in main.findall('.//article[@class="job"]'):
+for job in main.findall('.//details[@class="job"]'):
     org = job.findtext('.//h3')
     role = job.findtext('.//h4')
     end = label(left, y, org, 11, ink, True)
     end = label(end+6, y, '|  ' + role, 10.25, ink)
-    period = job.findtext('div')
+    period = PDF_PERIODS[job.get('id')]
     if right - stringWidth(period, 'Helvetica', 9.5) < end + 8:
         raise ValueError('Cargo ou empresa muito longos: ' + org)
     label(right, y, period, 9.5, gray, align_right=True)
     y = paragraph(y-15, job.findtext('./div/p'))
     if period.endswith('atual'):
-        y = paragraph(y-1, job.findtext('.//details/p'))
+        y = paragraph(y-1, job.findtext('./div/p[2]'))
     y -= 8.5
 project = main.find('.//article[@class="project"]')
 y = heading(y-3, 'Projeto de código aberto')

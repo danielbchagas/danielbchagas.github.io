@@ -89,22 +89,29 @@ p { color: var(--text); font-size: 1.085rem; line-height: 1.7 }
 .band { background: var(--surface); border-block: 1px solid #ffffff0b }
 h2 { font-size: clamp(2.3rem,3.6vw,3.25rem); line-height: 1.15; letter-spacing: -.055em; font-weight: 650; margin-bottom: 3.1rem }
 h3 { font-size: clamp(1.47rem,2vw,1.86rem); line-height: 1.27; letter-spacing: -.036em; font-weight: 600 }
-.job { display: grid; grid-template-columns: 25% 1fr; align-items: start }
-.period, time, .history summary span { font-size: .95rem; color: var(--text); font-variant-numeric: tabular-nums }
-.period { padding-top: .52rem }
-.job-info { position: relative; padding: 0 0 3.1rem 3.2rem; border-left: 1px solid #34363f }
-.job-info::before { content: ""; position: absolute; top: .77rem; left: -6px; height: 9px; width: 9px; border-radius: 50%; background: var(--bg); border: 1px solid #8c909a; box-shadow: 0 0 0 6px var(--bg) }
-.career > .job:first-child .job-info::before { background: var(--orange); border-color: var(--orange); box-shadow: 0 0 0 6px #ff71331c }
-h4 { margin: .52rem 0 .88rem; color: var(--orange); font-size: 1.125rem; font-weight: 550 }
-.job-info p { max-width: 48rem }
-summary { cursor: pointer; list-style: none; display: flex; align-items: center; gap: .65rem; width: fit-content; font-weight: 550 }
-summary::-webkit-details-marker { display: none }
-summary::before { content: "+"; font: 400 1.38rem/1 monospace; color: var(--orange) }
-details[open] > summary::before { content: "−" }
-summary:hover, footer a:hover { color: var(--orange) }
-.job-info summary { margin-top: .9rem; font-size: 1rem }
-.job-info details p { padding-top: .85rem }
-.job[id] { scroll-margin-top: 1.5rem }
+@media screen and (min-width: 851px) {
+  #experiencia { display: grid; grid-template-columns: 32% minmax(0, 1fr); align-items: start }
+  #titulo-exp { position: sticky; top: calc(var(--bar) + 1.5rem); margin: .45rem 0 0 }
+}
+.career { border-top: 1px solid var(--line) }
+.job { border-bottom: 1px solid var(--line); scroll-margin-top: 1rem }
+.job summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  list-style: none; cursor: pointer; min-height: 3.75rem; padding: 1.1rem .15rem;
+}
+.job summary::-webkit-details-marker { display: none }
+.job h3 { font-size: clamp(1.16rem, 1.63vw, 1.42rem); letter-spacing: -.025em; text-wrap: balance }
+.job summary::after {
+  content: ""; flex: none; width: 1rem; height: 1rem;
+  background: linear-gradient(var(--orange) 0 0) center / 100% 2px no-repeat,
+              linear-gradient(var(--orange) 0 0) center / 2px 100% no-repeat;
+}
+.job[open] summary::after { background-size: 100% 2px, 0 0 }
+.job summary:hover, .job summary:focus-visible, footer a:hover { color: var(--orange) }
+.job-info { padding: 0 .15rem 1.6rem; max-width: 48rem }
+.job-info h4 { margin: 0 0 .65rem; color: var(--orange); font-size: 1.08rem; font-weight: 550 }
+.job-info p + p { margin-top: .65rem }
+.job-case h5 { margin: 1.3rem 0 0; font-size: 1.04rem; font-weight: 600 }
 .job-case dl { max-width: 48rem; margin: 1rem 0 0; font-size: 1rem; line-height: 1.6 }
 .job-case dl > div { display: grid; grid-template-columns: 10.5rem 1fr; gap: .25rem 1rem; border-top: 1px solid var(--line); padding-block: .95rem }
 .job-case dt { color: var(--white); font-weight: 550 }
@@ -112,11 +119,6 @@ summary:hover, footer a:hover { color: var(--orange) }
 @media (max-width: 56rem) {
   .job-case dl > div { grid-template-columns: 1fr }
 }
-.history { margin-left: 0 }
-.history > summary { width: 100%; border-block: 1px solid var(--line); padding: 1.3rem 0; font-size: 1.15rem; letter-spacing: -.015em }
-.history > summary span { margin-left: auto }
-.history[open] > summary { margin-bottom: 2.25rem }
-.history .job:last-child .job-info { padding-bottom: 0 }
 .study { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; align-items: center }
 /* Diagramas do orquestrador */
 .project-intro { display: flex; align-items: center; justify-content: space-between; gap: 2rem }
@@ -256,9 +258,7 @@ footer { color: var(--text); font-size: .95rem; padding-block: 2rem }
   .role { font-size: 2.1vw }
   .bio { font-size: 1.05rem }
   .technologies { padding-inline: 0 }
-  .period { font-size: .875rem }
   .skills { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2rem 5% }
-  .job-info { padding-left: 2.2rem }
 }
 @media (max-width: 850px) {
   :root { --bar: 72px }
@@ -276,9 +276,6 @@ footer { color: var(--text); font-size: .95rem; padding-block: 2rem }
   .technologies { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.55rem 1rem }
   .hero { min-height: 440px }
   .role { font-size: 2.14vw }
-  .job { grid-template-columns: 1fr; padding-left: .42rem }
-  .period { border-left: 1px solid #34363f; padding: 0 0 .5rem 1.65rem }
-  .job-info { padding: 0 0 2.6rem 1.65rem }
   .study { grid-template-columns: 1fr; gap: 2.5rem }
   .meet { flex-direction: column; align-items: start; gap: 2rem }
   .block { padding-block: 3.8rem }
@@ -301,8 +298,6 @@ footer { color: var(--text); font-size: .95rem; padding-block: 2rem }
   .technologies li, .technologies .kube { font-size: clamp(.9rem,3.5vw,1.12rem); gap: .28em }
   .technologies .net { font-size: 1.45rem }
   .technologies .kube svg { height: 1.28em }
-  .history > summary { font-size: 1rem; gap: .4rem }
-  .history > summary span { font-size: .8rem }
   p { font-size: 1rem }
   footer { font-size: .88rem }
 }
@@ -310,7 +305,6 @@ footer { color: var(--text); font-size: .95rem; padding-block: 2rem }
   .role { font-size: 1.02rem; flex-direction: column; align-items: start; gap: .16rem }
   .role span::before { display: none }
   .actions .button { padding-inline: 1rem }
-  .history > summary span { display: none }
   .technologies { grid-template-columns: repeat(2,1fr) }
 }
 @media (max-width: 68rem) {
@@ -389,7 +383,7 @@ footer { color: var(--text); font-size: .95rem; padding-block: 2rem }
 }
 @media print {
   :root { color-scheme: light; --text: #222; --orange: #81310e; --white: black; --bg: white; --surface: white; font-size: 11px }
-  header, .art, .technologies, .actions, .project .button, .flow, footer, summary, #contato, .skip { display: none }
+  header, .art, .technologies, .actions, .project .button, .flow, footer, #contato, .skip { display: none }
   .wrap { width: 100% }
   .hero, .block { display: block; min-height: 0; padding-block: 1rem }
   h1, h2 { margin: 0 0 .5rem; font-size: 2rem }
@@ -399,5 +393,7 @@ footer { color: var(--text); font-size: .95rem; padding-block: 2rem }
   .skills { grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem 2rem }
   .skill p { margin-top: .2rem }
   .job, .credential { break-inside: avoid }
-  .job-info { padding-bottom: 1rem }
+  .job summary { min-height: 0; padding: 1rem 0 .45rem }
+  .job summary::after { display: none }
+  .job-info { max-width: none; padding: 0 0 1rem }
 }

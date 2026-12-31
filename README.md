@@ -6,7 +6,7 @@ Site estático em português, publicado pelo GitHub Pages a partir da raiz da br
 
 ## Atualizar o currículo
 
-1. Edite o [index.html](index.html). Os cargos, períodos, entregas, links e a formação ficam no próprio HTML. Para acrescentar um vínculo, duplique um `article.job` dentro de `.career`, em ordem cronológica inversa. Use texto curto no primeiro parágrafo. Inclua detalhes adicionais em `details`. A [seção de competências](https://danielbchagas.github.io/#competencias) usa um bloco `.skill` por área. No parágrafo de cada bloco, envolva em `<span>` as competências que devem aparecer também no PDF.
+1. Edite o [index.html](index.html). A seção [Experiência](https://danielbchagas.github.io/#experiencia) lista os nomes das empresas. Ao selecionar uma delas, o visitante vê o cargo e as entregas. Para acrescentar uma empresa, duplique um `details.job` dentro de `.career`, em ordem cronológica inversa, com um `id` único. Use o nome no `summary` e um resumo no primeiro parágrafo de `.job-info`. O segundo parágrafo do cargo atual também entra no PDF. Registre o período apenas em `PDF_PERIODS` no [gerador](tools/gerar_cv.py), usando o mesmo `id`. A [seção de competências](https://danielbchagas.github.io/#competencias) usa um bloco `.skill` por área. No parágrafo de cada bloco, envolva em `<span>` as competências que devem aparecer também no PDF.
 2. Para atualizar o PDF, use Python 3.10 ou superior e execute os comandos abaixo na raiz do repositório.
 
    ```sh
@@ -21,7 +21,7 @@ Site estático em português, publicado pelo GitHub Pages a partir da raiz da br
 ## Arquivos
 
 - [styles.css](styles.css) define a aparência, os tamanhos de tela e o formato para impressão.
-- [site.js](site.js) controla a navegação e abre as seções recolhidas ao imprimir.
+- [site.js](site.js) controla a navegação, abre a empresa indicada pelo link e expande as seções ao imprimir.
 - [assets](assets) contém a marca e a ilustração em camadas.
 - [tools/gerar_cv.py](tools/gerar_cv.py) gera o PDF localmente. A hospedagem dispensa Python e Node.js.
 

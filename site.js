@@ -30,6 +30,14 @@ header.addEventListener('focusout', event => {
   if (!header.contains(event.relatedTarget)) showMenu(false);
 });
 
+// Um link direto para a empresa abre o relato correspondente.
+function showLinkedJob() {
+  const target = document.getElementById(window.location.hash.slice(1));
+  if (target?.matches('.career > details.job')) target.open = true;
+}
+window.addEventListener('hashchange', showLinkedJob);
+showLinkedJob();
+
 let active = -1;
 function updateSection() {
   const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
