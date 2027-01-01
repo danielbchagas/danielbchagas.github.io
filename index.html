@@ -13,7 +13,7 @@
   <title>Daniel Chagas | Tech Lead .NET e Arquitetura de Soluções</title>
   <link rel="canonical" href="https://danielbchagas.github.io/">
   <link rel="icon" type="image/svg+xml" href="assets/dc.svg">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
   <script src="site.js?v=3" defer></script>
 </head>
 <body>
@@ -212,6 +212,55 @@
     <section id="projetos" class="band" aria-labelledby="titulo-projeto">
       <div class="wrap block">
         <h2 id="titulo-projeto">Projetos<span>.</span></h2>
+        <article class="project workspace" id="workspace" aria-labelledby="titulo-workspace">
+          <div class="project-intro">
+            <div>
+              <h3 id="titulo-workspace">Workspace de engenharia com IA</h3>
+              <p>Desenvolvo em Python um workspace para o GitHub Copilot CLI. Reuni <strong>7 agentes especializados</strong> e <strong>36 skills</strong> para auditar entregas, revisar código e investigar incidentes. Uma das rotinas cruza critérios de aceite do Jira ou do Azure Boards com o código, os testes e as versões implantadas.</p>
+            </div>
+            <span class="private-repo">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/></svg>
+              Repositório privado
+            </span>
+          </div>
+          <figure class="flow scenarios" aria-labelledby="titulo-cenarios">
+            <figcaption id="titulo-cenarios">Cenários ilustrativos</figcaption>
+            <input id="entrega" name="cenario" type="radio" aria-controls="exemplo-entrega" checked="checked"/>
+            <label for="entrega">Entregas</label>
+            <div class="scenario" id="exemplo-entrega">
+              <h4>A correção já pode ser testada em homologação?</h4>
+              <dl>
+                <div><dt>Jira</dt><dd>O time marcou o card como concluído.</dd></div>
+                <div><dt>GitHub</dt><dd>A correção entrou na versão 1.8.3.</dd></div>
+                <div><dt>Homologação</dt><dd>O ambiente ainda executa a versão 1.8.2.</dd></div>
+              </dl>
+              <p><strong>Recomendação</strong> Confirmar a implantação da versão 1.8.3 em homologação antes de encaminhar o card ao QA.</p>
+            </div>
+            <input id="revisao" name="cenario" type="radio" aria-controls="exemplo-revisao"/>
+            <label for="revisao">Revisão de PR</label>
+            <div class="scenario" id="exemplo-revisao">
+              <h4>É seguro remover uma coluna do banco nesta versão?</h4>
+              <dl>
+                <div><dt>Pull request</dt><dd>A migração exclui uma coluna da tabela de pedidos.</dd></div>
+                <div><dt>Produção</dt><dd>A versão atual da API ainda consulta a coluna.</dd></div>
+                <div><dt>Risco</dt><dd>As consultas podem falhar durante a atualização.</dd></div>
+              </dl>
+              <p><strong>Recomendação</strong> Atualizar a API primeiro. Remover a coluna em outra versão, após confirmar que nenhum consumidor ainda a utiliza.</p>
+            </div>
+            <input id="incidente" name="cenario" type="radio" aria-controls="exemplo-incidente"/>
+            <label for="incidente">Incidentes</label>
+            <div class="scenario" id="exemplo-incidente">
+              <h4>A última implantação causou a lentidão da API?</h4>
+              <dl>
+                <div><dt>10h05</dt><dd>A latência da API começa a subir.</dd></div>
+                <div><dt>10h15</dt><dd>A nova versão entra em produção.</dd></div>
+                <div><dt>10h20</dt><dd>O tempo de resposta ultrapassa o limite do alerta.</dd></div>
+              </dl>
+              <p><strong>Recomendação</strong> Investigar as requisições lentas das 10h05. A degradação começou antes da implantação.</p>
+            </div>
+          </figure>
+        </article>
+
         <article class="project">
           <div class="project-intro">
             <div>
